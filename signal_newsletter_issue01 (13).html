@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<title>Signal — Issue #01 — The Agentic Future of Enterprise Software</title>
+<style>
+  :root {
+    --red: #E8001C;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --faint: #888;
+    --surface: #fff;
+    --surface2: #f6f6f4;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-sans: 'Aptos', 'Aptos Display', Calibri, 'Segoe UI', sans-serif;
+    --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Aptos', 'Aptos Display', Calibri, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f0efeb; font-family: var(--font-body); color: var(--ink); padding: 0 1rem 2rem; }
+
+  .nl { max-width: 720px; margin: 0 auto; background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; font-size: 15px; line-height: 1.7; }
+
+  /* HEADER — red fill */
+  .nl-header { background: var(--red); padding: 1.75rem 2.5rem 2rem; }
+
+  .nl-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+
+  /* BRAND */
+  .nl-brand { display: flex; align-items: center; gap: 14px; }
+
+  .nl-logo {
+    width: 44px; height: 44px;
+    background: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nl-logo svg { width: 26px; height: 26px; }
+
+  .nl-wordmark { display: flex; flex-direction: column; gap: 1px; }
+  .nl-name {
+    font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .nl-sub {
+    font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* META */
+  .nl-meta-right { text-align: right; }
+  .nl-issue {
+    font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .nl-date {
+    font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    margin-top: 3px;
+  }
+
+  /* KICKER */
+  .nl-kicker { border-top: 0.5px solid rgba(255,255,255,0.25); padding-top: 1.5rem; }
+  .nl-kicker h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.22;
+    color: white;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .nl-readtime {
+    font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* BODY WRAPPER — padding now lives here, not on .nl */
+  .nl-body { padding: 2rem 2.5rem 2.5rem; }
+
+  /* EXEC SUMMARY */
+  .exec-box { background: var(--surface2); border-left: 3px solid var(--red); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 0 0 2rem; }
+  .exec-box .label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
+  .exec-box p { font-size: 14px; line-height: 1.65; color: var(--ink); margin-bottom: 0.6rem; }
+  .exec-box p:last-child { margin-bottom: 0; }
+  .exec-box ul { padding-left: 1.1rem; margin: 0.4rem 0 0.6rem; }
+  .exec-box ul li { font-size: 14px; line-height: 1.6; color: var(--ink); margin-bottom: 3px; }
+  .exec-box .takeaway-line { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 0.5px solid var(--border); font-size: 14px; line-height: 1.65; color: var(--ink); }
+  .exec-box .takeaway-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+
+  /* BODY */
+  .nl-section { margin-bottom: 2rem; }
+  .section-header { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.85rem; }
+  .section-num { font-size: 16px; font-weight: 500; color: var(--red); font-family: var(--font-serif); flex-shrink: 0; }
+  .section-title { font-family: var(--font-serif); font-size: 19px; font-weight: 400; color: var(--ink); line-height: 1.3; margin-bottom: 0; }
+  .nl-section p { color: var(--ink); margin-bottom: 0.85rem; }
+  .nl-section p:last-child { margin-bottom: 0; }
+  .nl-section ul { padding-left: 1.1rem; margin-bottom: 0.85rem; }
+  .nl-section ul li { line-height: 1.6; margin-bottom: 3px; }
+
+  /* PULL QUOTE */
+  .pull-quote { border-left: 2px solid var(--red); padding: 0.5rem 1rem; margin: 1.25rem 0; }
+  .pull-quote p { font-family: var(--font-serif); font-size: 15px; font-style: italic; color: var(--ink); margin: 0; }
+  .pull-quote cite { font-size: 11px; color: var(--muted); font-style: normal; display: block; margin-top: 4px; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 1.25rem 0; border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--border); }
+  .col-card { background: var(--surface); padding: 0.85rem 1rem; }
+  .col-card .cc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .col-card.copilot .cc-label { color: var(--muted); }
+  .col-card.autopilot .cc-label { color: var(--red); }
+  .col-card p { font-size: 13px; line-height: 1.55; color: var(--ink); margin-bottom: 0.35rem; }
+  .col-card p:last-child { margin-bottom: 0; }
+  .col-card .cc-eg { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* PHASES */
+  .phases { display: flex; flex-direction: column; margin: 1.25rem 0; border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .phase-row { display: grid; grid-template-columns: 120px 1fr; border-bottom: 0.5px solid var(--border); }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-label { background: var(--surface2); padding: 0.75rem 1rem; font-size: 11px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; }
+  .phase-body { padding: 0.75rem 1rem; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+
+  /* STAT STRIP */
+  .stat-strip { display: flex; gap: 1px; margin: 1.25rem 0; background: var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .stat-cell { background: var(--surface2); padding: 0.85rem 1rem; flex: 1; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: var(--red); display: block; line-height: 1.1; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+  /* SO WHAT */
+  .so-what { background: var(--surface2); border: 0.5px solid var(--border2); border-top: 2px solid var(--red); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .so-what .sw-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+  .so-what .sw-badge { background: var(--red); color: white; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--radius-md); }
+  .so-what .sw-title { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--ink); }
+  .so-what p { font-size: 14px; line-height: 1.65; color: var(--ink); margin-bottom: 0.75rem; }
+  .so-what p:last-child { margin-bottom: 0; }
+  .sw-q { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 0.5px solid var(--border); font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+  .sw-q:first-child { border-top: none; padding-top: 0; }
+  .sw-q-icon { color: var(--red); margin-top: 2px; flex-shrink: 0; font-size: 12px; font-weight: 600; }
+  .sw-q strong { font-weight: 500; display: block; margin-bottom: 2px; }
+
+  /* SOURCES */
+  .sources { margin-bottom: 2rem; }
+  .sources .label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .sources ol { padding-left: 1.2rem; }
+  .sources ol li { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 2px; }
+  .sources ol li a { color: var(--red); text-decoration: none; border-bottom: 0.5px solid rgba(232,0,28,0.3); }
+  .sources ol li a:hover { border-bottom-color: var(--red); }
+
+  /* GLOSSARY */
+  .glossary { background: var(--surface2); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .glossary .label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .gl-item { display: grid; grid-template-columns: 90px 1fr; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid var(--border); font-size: 12.5px; }
+  .gl-item:nth-last-child(-n+2) { border-bottom: none; }
+  .gl-term { font-weight: 600; color: var(--ink); }
+  .gl-def { color: var(--muted); line-height: 1.5; }
+
+  /* FOLDABLE */
+  .foldable { border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; margin-top: 1rem; }
+  .foldable summary { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; list-style: none; background: var(--surface2); user-select: none; }
+  .foldable summary::-webkit-details-marker { display: none; }
+  .foldable summary:hover { color: var(--ink); }
+  .foldable summary .fold-icon { font-size: 10px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+  .foldable[open] summary .fold-icon { transform: rotate(180deg); }
+  .foldable .phases { margin: 0; border: none; border-radius: 0; }
+  .foldable .phase-row:first-child { border-top: 0.5px solid var(--border); }
+
+  .divider { height: 0.5px; background: var(--border); margin: 2rem 0; }
+
+  /* STAR RATING */
+  .rating-box { background: var(--surface2); border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+  .rating-box h3 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .rating-box .sub { font-size: 12px; color: var(--muted); margin-bottom: 1rem; }
+  .stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 1rem; }
+  .star { width: 36px; height: 36px; cursor: pointer; color: var(--border2); font-size: 28px; line-height: 36px; text-align: center; transition: color 0.15s; user-select: none; }
+  .star.active { color: var(--red); }
+  .star.hov { color: #f5a0a0; }
+  .btn-submit { background: var(--red); color: white; border: none; border-radius: var(--radius-md); padding: 7px 20px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Aptos', 'Aptos Display', Calibri, sans-serif; }
+  .btn-submit:hover { opacity: 0.88; }
+  .btn-submit:disabled { opacity: 0.35; cursor: default; }
+  .rating-thanks { display: none; font-size: 14px; color: var(--ink); margin-top: 0.75rem; }
+
+  /* FOOTER */
+  .nl-footer { border-top: 0.5px solid var(--border); padding-top: 1rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .nl-footer .copy { font-size: 11px; color: var(--faint); }
+  .nl-footer a.unsub { font-size: 11px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
+  /* FOOTNOTES */
+  sup.fn { font-size: 9.5px; color: var(--red); vertical-align: super; font-weight: 600; cursor: help; line-height: 0; }
+
+  @media (max-width: 600px) {
+    .nl-header { padding: 1.25rem 1.25rem 1.5rem; }
+    .nl-body { padding: 1.25rem 1.25rem 2rem; }
+    .nl-header-top { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .nl-meta-right { text-align: left; }
+    .two-col, .glossary-grid { grid-template-columns: 1fr; }
+    .gl-item:nth-last-child(-n+2) { border-bottom: 0.5px solid var(--border); }
+    .gl-item:last-child { border-bottom: none; }
+    .phase-row { grid-template-columns: 1fr; }
+    .phase-label { padding: 0.5rem 1rem 0; }
+    .stat-strip { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nl">
+
+  <!-- HEADER -->
+  <div class="nl-header">
+    <div class="nl-header-top">
+      <div class="nl-brand">
+        <div class="nl-logo">
+          <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="1,13 6,13 9,4 13,22 17,8 20,13 25,13" stroke="#E8001C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="nl-wordmark">
+          <span class="nl-name">Signal</span>
+          <span class="nl-sub">Edenred Group Innovation Watch</span>
+        </div>
+      </div>
+      <div class="nl-meta-right">
+        <div class="nl-issue">Issue #01 — April 2026</div>
+      </div>
+    </div>
+    <div class="nl-kicker">
+      <h1>The Agentic Future of Enterprise Software: Why the System of Record Isn't Going Anywhere</h1>
+      <div class="nl-readtime">~9 min read</div>
+    </div>
+  </div>
+
+  <div class="nl-body">
+
+  <!-- EXEC SUMMARY -->
+  <div class="exec-box">
+    <div class="label">Executive summary</div>
+    <p>I [virtually] attended Deel's "Big Deel" product day last week, and it brought into focus a debate building since December 2024, when Satya Nadella (Microsoft CEO) predicted the Death of SaaS. His thesis: AI is poised to replace traditional application layers, embedding business logic directly at the AI tier<sup class="fn" title="AI tier: the intelligence layer sitting above traditional software, orchestrating actions across systems using AI agents">[1]</sup> rather than inside individual SaaS tools. He is right — but the transition splits in two very different directions depending on what kind of software you're talking about.</p>
+    <ul>
+      <li><strong>Lightweight SaaS tools</strong> (project management, point HR solutions, recruiting apps) will be displaced. Their interface layer loses its reason to exist once AI agents interact with the underlying data directly.</li>
+      <li><strong>Deeply embedded enterprise systems</strong> (SAP<sup class="fn" title="SAP: market-leading German ERP software used by most large enterprises worldwide">[2]</sup>, Workday, Oracle, HRIS<sup class="fn" title="HRIS: Human Resources Information System — the core system managing employee data">[3]</sup>) will not be replaced — they will be demoted to essential infrastructure, the source of truth for compliance and regulatory defensibility, while a new agentic layer is built above them. This is where all intelligence, interfaces, and competitive advantage will live going forward.</li>
+    </ul>
+    <p>The paradigm is also shifting from selling software tools to selling the actual work. Sequoia Capital's Julien Bek draws the key distinction: a <em>copilot</em> increases a professional's productivity by selling them a tool; an <em>autopilot</em> captures the much larger labour budget by selling the outcome directly. For every dollar spent on software, six are spent on services. That is the real prize.</p>
+    <p>Deel's "Big Deel" product day (March 2026) made this architecture concrete: rather than asking enterprises to rip and replace their stack, Deel launched as a certified Workday Global Payroll Cloud partner with expanded integrations across SAP, UKG, and NetSuite — positioning as the intelligent layer above existing systems of record. The companies that treat this as a software procurement decision will lose to the ones that treat it as a business architecture decision.</p>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="nl-section">
+    <div class="section-header"><span class="section-num">01</span><span class="section-title">The System of Record becomes plumbing</span></div>
+    <p>The SHAKE<sup class="fn" title="SHAKE: a start-up building Agentic Resource Planning (ARP) software — see glossary">[4]</sup> Manifesto puts it most directly: "Your ERP<sup class="fn" title="ERP: Enterprise Resource Planning — software integrating core business processes (finance, HR, supply chain). SAP and Oracle are dominant players.">[5]</sup> keeps you out of jail. Your ARP<sup class="fn" title="ARP: Agentic Resource Planning — the emerging category of AI-native planning software designed to sit above traditional ERPs">[6]</sup> keeps you ahead of the competition. These are not the same job." The SoR was built to answer a 20th-century question: how do we create a legally defensible record of what just happened? It does that job well, and it will keep doing it. But it is no longer where competitive advantage is built — and the cost and risk of replacing it means it isn't going anywhere either. It becomes plumbing: essential, invisible, and no longer the surface where the work actually happens.</p>
+
+    <div class="pull-quote">
+      <p>"Lidl tried to migrate off SAP and abandoned the effort after $500M. Upgrading from SAP ECC<sup class="fn" title="SAP ECC: SAP's older on-premise ERP system, being migrated to its cloud successor S/4HANA">[7]</sup> to S/4HANA alone can cost $700M and take three years with a team of 50 from Accenture."</p>
+      <cite>The scale of entrenchment in large enterprise systems</cite>
+    </div>
+
+    <p>What SHAKE argues — and where it goes further than the coexistence thesis — is that bolting AI onto a closed, monolithic ERP is a category error, not just an implementation challenge. You cannot retrofit a proactive decision layer onto a system designed for auditability. Auditability and agility are structurally incompatible goals in a single system. The incumbents are "building smarter interfaces to dumb data." The architecture of the decision layer has to be rebuilt from scratch — above the SoR, not inside it. This is equally true whether the incumbent in question is SAP, Workday, or a traditional HRIS.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="nl-section">
+    <div class="section-header"><span class="section-num">02</span><span class="section-title">The decision layer is moving to the agentic tier</span></div>
+    <p>What is moving — rapidly — is everything above the SoR. The a16z article "Why the World Still Runs on SAP" identifies three distinct phases where AI is reshaping how enterprises interact with their existing systems:</p>
+
+    <div class="phases">
+      <div class="phase-row">
+        <div class="phase-label">Implementation</div>
+        <div class="phase-body">AI compresses the riskiest, most expensive phase — turning discovery documents into structured requirements, auto-generating configuration, test scripts, and migration playbooks. This is where the conversation has traditionally focused, but it's only the beginning.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-label">Usage &amp; maintenance</div>
+        <div class="phase-body">AI wraps legacy systems with a "system of action" — copilots that live in Slack or as browser sidecars, answering "where do I find X?" and executing safe actions via APIs. Critically, computer-use agents cover the 30–40% of workflows that have no reliable API endpoint, navigating UIs directly as a human would, with audit trails and human approval checkpoints built in.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-label">Extensions</div>
+        <div class="phase-body">AI ships thin, purpose-built experiences on top of existing SoRs — fast, without touching the core. Instead of routing a procurement analyst through 12 SAP transactions to onboard a supplier, you give them a single "Vendor Onboarding" app. These compound over time into reusable "intent packs" — cross-system workflows that encode not just what to do, but how to do it safely in your specific environment.</div>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem;">The endgame, as a16z describes it, is a unified intelligence and execution layer that reads from SoRs, reasons across them, and acts — within governance guardrails set by humans. The SoR remains the source of truth. The agentic layer becomes the surface where all work actually happens.</p>
+
+    <p>There is also a competitive warning embedded in this shift that SaaS vendors are only beginning to reckon with. As Jean-Marc Prunet of Cathay Capital argues, the existential risk for existing software vendors is not replacement — it is <em>invisibilization</em>. If they fail to build their own agentic capabilities, third-party agent layers will capture the user relationship entirely, reducing their software to a background database queried by someone else's intelligence. The next user of enterprise software won't only be a human. It will also be a machine. The vendors who understand that early will compound their structural advantages — proprietary data, domain expertise, embedded trust, regulatory compliance — into the agentic era.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="nl-section">
+    <div class="section-header"><span class="section-num">03</span><span class="section-title">Deel's "Big Deel" as a live case study</span></div>
+    <p>Deel's announcements for enterprise customers illustrate exactly this architecture. Rather than asking large organizations to migrate off their existing stack, Deel is positioning as the intelligent layer that integrates alongside it. Barings used Deel and Workday together to unify payroll across 18 countries — neither system replaced, both made more useful. The modularity pitch — "start where the pain is biggest, integrate easily, expand when you're ready" — is the agentic layer thesis made concrete for HR and global payroll.</p>
+    <details class="foldable">
+      <summary>View all six announcements <span class="fold-icon">▼</span></summary>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-label">AI Workforce</div>
+          <div class="phase-body">Not a chatbot — actual agents that own real workflows: hiring, onboarding, payroll anomaly detection, PTO approvals. They follow your rules and risk thresholds. Deel is now inside ChatGPT — the first B2B HR and payroll app to get there. You can also build your own agent, trained on your handbook and policies.</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-label">Native ATS</div>
+          <div class="phase-body">Hire someone, and everything triggers automatically: contract, IT provisioning, onboarding. AI screens candidates, approved headcount flows from Workforce Planning into open roles, and once an offer is accepted, data moves into the HRIS without anyone re-entering a thing.</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-label">Comp → Payroll</div>
+          <div class="phase-body">No more spreadsheets handed off between teams. Merit cycles flow straight into payroll. Finance and HR finally in sync.</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-label">Deel Mobility</div>
+          <div class="phase-body">Immigration cases, centralized. Visa tracking, expiration alerts, right-to-work checks, and relocation services across 100+ countries — all inside the HRIS. AI-powered eligibility tools so you know the options before you commit.</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-label">Mobile + crypto pay</div>
+          <div class="phase-body">Work and money in one place. Workers can receive pay in stablecoins, hold earnings, and earn rewards on top. Real financial protection for teams in high-inflation markets — no changes needed on the employer side.</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-label">Enterprise integrations</div>
+          <div class="phase-body">Deel is now a certified Workday Global Payroll Cloud partner, with expanded integrations across SAP, UKG, and NetSuite. Plug in the payroll engine, keep your existing stack, and get a dedicated Enterprise Operations Manager to make it land.</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="nl-section">
+    <div class="section-header"><span class="section-num">04</span><span class="section-title">Copilot vs. autopilot: the services budget is the real target</span></div>
+
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <span class="stat-num">6×</span>
+        <span class="stat-label">Services spend for every $1 spent on software (Sequoia)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">$200B</span>
+        <span class="stat-label">Global recruitment &amp; staffing market — the autopilot's real TAM</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">$300B+</span>
+        <span class="stat-label">Management consulting market — the next frontier</span>
+      </div>
+    </div>
+
+    <p>Sequoia Capital's Julien Bek makes a distinction between a <em>copilot</em> and an <em>autopilot</em>: while a copilot increases a professional's productivity by selling them a tool, an autopilot captures the much larger labour budget by selling the outcome directly. He introduces a clear taxonomy for evaluating which tasks are ripe for automation:</p>
+
+    <div class="two-col">
+      <div class="col-card copilot">
+        <div class="cc-label">Intelligence tasks</div>
+        <p>Complex but rule-bound work — e.g. translating clinical notes into ~70,000 standardised ICD-10 codes. AI can now do this autonomously.</p>
+        <p class="cc-eg">Autopilots win here first. The rules are complex but they are rules.</p>
+      </div>
+      <div class="col-card autopilot">
+        <div class="cc-label">Judgement tasks</div>
+        <p>Decisions requiring experience, taste, and instinct — e.g. deciding whether to take on tech debt or timing a product launch.</p>
+        <p class="cc-eg">Stays human for longer — but the frontier shifts as AI compounds proprietary outcome data.</p>
+      </div>
+    </div>
+
+    <p>For an AI-native service provider, the path of least resistance is targeting work that is already outsourced. Replacing a traditional BPO with an AI autopilot is a frictionless "vendor swap," whereas replacing an internal employee triggers a complex "reorg." The outsourced task is the wedge; the insourced work is the long-term TAM.</p>
+
+    <p>As Maxime Legardez Coquin, CEO of Maki People (Forbes, March 2026), argues: the AI execution layer doesn't compete for the software budget. It competes for the services budget — the recruiters, RPO partners, staffing agencies, and fragmented point solutions wrapped around hiring software today. Recruitment and staffing is a $200B global services market. The AI layer that executes those workflows directly unlocks a step change in efficiency with no historical precedent in hiring — not incremental improvement, but a complete reordering of what is possible.</p>
+
+    <p>The ATS and HRIS<sup class="fn" title="HRIS: Human Resources Information System — the core system managing employee data">[8]</sup> stay. Most people will stop opening them. Above them, an intelligence layer understands organisational context, runs agents across the full hiring workflow, enforces evaluation standards consistently, and feeds outcome data back into every future decision. Every decision compounds into something smarter than the one before.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SO WHAT FOR EDENRED -->
+  <div class="so-what">
+    <div class="sw-header">
+      <span class="sw-badge">So what for Edenred?</span>
+      <span class="sw-title">Three questions this raises for us</span>
+    </div>
+    <p>Edenred operates at a specific intersection of this shift: we integrate deeply with the systems becoming infrastructure — payroll engines, HRIS platforms, TMS tools — and we depend on those integrations to deliver value to our clients. The agentic shift changes the rules of that game in three ways that matter directly to us.</p>
+
+    <div>
+      <div class="sw-q">
+        <span class="sw-q-icon">→</span>
+        <div>
+          <strong>Are we building for machine users as well as human users?</strong>
+          The next interface to our platforms will not always be a benefits manager opening a dashboard. It may be an agentic HR system querying our APIs directly — triggering meal voucher allocations, adjusting benefit envelopes, reconciling usage data. Are our APIs, data models, and governance structures designed for machine-to-machine interaction at scale? This is a question for product and architecture teams today.
+        </div>
+      </div>
+      <div class="sw-q">
+        <span class="sw-q-icon">→</span>
+        <div>
+          <strong>Are our HRIS and TMS integrations future-proof?</strong>
+          Today we build point integrations with specific HRIS and payroll systems (Workday, SAP HR, ADP, Silae, etc.). As an agentic autopilot layer sits on top of those systems, the integration point shifts: we may increasingly need to connect with the intelligence layer, not the SoR underneath. The question is whether Edenred becomes a native capability in those agent ecosystems — an "Edenred intent pack" available inside an agentic HR platform — or whether we are reduced to a background data source someone else's agent queries on its own terms.
+        </div>
+      </div>
+      <div class="sw-q">
+        <span class="sw-q-icon">→</span>
+        <div>
+          <strong>Are we at risk of invisibilization?</strong>
+          Prunet's warning applies directly: if the agentic layer captures the employee and HR manager relationship, our own interfaces and touchpoints may be bypassed. The structural advantage Edenred holds — compliance depth, multi-country regulatory expertise, trust with large employers, proprietary transaction data — is exactly the kind of asset that compounds in the agentic era. But only if we actively build it into that layer, rather than waiting to be integrated by a third party on their terms.
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:0.75rem; font-size:13.5px; color: var(--muted);">These questions feel like natural candidates for a working session with our Group Chief Architecture Officer and product leadership. The architecture decisions we make in the next 12–18 months will determine whether Edenred is part of the agentic layer or beneath it.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <div class="label">Sources</div>
+    <ol>
+      <li><a href="https://a16z.com/why-the-world-still-runs-on-sap/" target="_blank">Why the World Still Runs on SAP</a> — a16z, Eric Zhou &amp; Seema Amble, March 2026</li>
+      <li><a href="https://shakegraph.com/manifesto" target="_blank">The SHAKE Manifesto: The Age of Agentic Resource Planning</a> — shakegraph.com, 2026</li>
+      <li><a href="https://www.deel.com/blog/big-deel-recap-2026/" target="_blank">Big Deel 2026: Enterprise Announcements</a> — Deel, March 2026</li>
+      <li><a href="https://www.forbes.com/sites/makipeople/2026/03/the-next-decade-of-hiring/" target="_blank">The Next Decade Of Hiring Will Be Run By Intelligence</a> — Forbes, Maxime Legardez Coquin (CEO, Maki People), March 2026</li>
+      <li><a href="https://www.maddyness.com/2026/03/27/lia-ne-tue-pas-le-saas-mais-seuls-ceux-qui-se-transforment-en-profiteront/" target="_blank">L'IA ne tue pas le SaaS, mais seuls ceux qui se transforment en profiteront</a> — Maddyness, Jean-Marc Prunet (Cathay Capital), March 2026</li>
+      <li><a href="https://sequoiacap.com/article/services-the-new-software/" target="_blank">Services: The New Software</a> — Sequoia Capital, Julien Bek, March 2026</li>
+    </ol>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="glossary">
+    <div class="label">Glossary</div>
+    <div class="glossary-grid">
+      <div class="gl-item">
+        <span class="gl-term">AI tier</span>
+        <span class="gl-def">The intelligence layer sitting above traditional software, orchestrating actions across systems using AI agents</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">ERP</span>
+        <span class="gl-def">Enterprise Resource Planning — software integrating core business processes (finance, HR, supply chain). SAP and Oracle are dominant.</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">SAP ECC</span>
+        <span class="gl-def">SAP's older on-premise ERP system (ERP Central Component), being migrated to its cloud successor S/4HANA</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">ARP</span>
+        <span class="gl-def">Agentic Resource Planning — the AI-native planning category designed to sit above traditional ERPs; SHAKE's core thesis</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">SHAKE</span>
+        <span class="gl-def">A start-up building ARP software and authors of the "SHAKE Manifesto" referenced in this article</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">SoR</span>
+        <span class="gl-def">System of Record — the authoritative database for a given domain (e.g. SAP for finance, Workday for HR)</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">HRIS</span>
+        <span class="gl-def">Human Resources Information System — the core system managing employee data, often Workday, SAP HR, or ADP</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">TMS</span>
+        <span class="gl-def">Talent Management System — software managing employee performance, succession planning, and talent development</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">Copilot</span>
+        <span class="gl-def">An AI tool that augments a human professional, who retains responsibility. Competes for the software budget.</span>
+      </div>
+      <div class="gl-item">
+        <span class="gl-term">Autopilot</span>
+        <span class="gl-def">An AI that sells the outcome directly to the buyer, bypassing the practitioner layer. Competes for the services budget.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAR RATING -->
+  <div class="rating-box">
+    <h3>Was this edition useful?</h3>
+    <div class="sub">Your rating helps us improve the content and format</div>
+    <div class="stars" id="stars">
+      <span class="star" data-v="1">&#9733;</span>
+      <span class="star" data-v="2">&#9733;</span>
+      <span class="star" data-v="3">&#9733;</span>
+      <span class="star" data-v="4">&#9733;</span>
+      <span class="star" data-v="5">&#9733;</span>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <button class="btn-submit" id="rateBtn" disabled>Submit rating</button>
+    </div>
+    <div class="rating-thanks" id="ratingThanks"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="nl-footer">
+    <span class="copy">© 2026 Signal · Internal innovation watch · Edenred</span>
+    <a class="unsub" id="unsub-link">Unsubscribe</a>
+  </div>
+
+  </div><!-- /nl-body -->
+</div>
+
+<script>
+  let sel = 0;
+  const stars = document.querySelectorAll('.star');
+  const btn = document.getElementById('rateBtn');
+  const thanks = document.getElementById('ratingThanks');
+  const starWrap = document.getElementById('stars');
+
+  stars.forEach(s => {
+    s.addEventListener('mouseenter', () => {
+      const v = +s.dataset.v;
+      stars.forEach(st => {
+        const sv = +st.dataset.v;
+        st.classList.toggle('hov', sv <= v && sv > sel);
+        st.classList.toggle('active', sv <= sel);
+      });
+    });
+    s.addEventListener('mouseleave', () => {
+      stars.forEach(st => { st.classList.remove('hov'); st.classList.toggle('active', +st.dataset.v <= sel); });
+    });
+    s.addEventListener('click', () => {
+      sel = +s.dataset.v;
+      stars.forEach(st => { st.classList.toggle('active', +st.dataset.v <= sel); st.classList.remove('hov'); });
+      btn.disabled = false;
+    });
+  });
+
+  btn.addEventListener('click', () => {
+    const labels = ['','Not for me','Could be better','Decent read','Really useful','Essential reading'];
+    starWrap.style.pointerEvents = 'none';
+    btn.style.display = 'none';
+    thanks.style.display = 'block';
+    thanks.innerHTML = '<strong>' + sel + '/5</strong> — ' + labels[sel] + '. Thank you!';
+  });
+
+  document.getElementById('unsub-link').addEventListener('click', function() {
+    this.textContent = 'Unsubscribe request noted — you will be removed from the next send.';
+    this.style.pointerEvents = 'none';
+    this.style.color = 'var(--faint)';
+  });
+</script>
+
+</body>
+</html>
